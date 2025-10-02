@@ -102,12 +102,26 @@ router.get('/home', verifyToken, async (req, res) => {
             return res.status(404).json({ message: "User not found" })
         } 
 
-        return res.status(200).json({user: rows[0] });
+        return res.status(200).json({ user: rows[0] });
     }catch(err) {
         console.error('Error in /home route:', err)
         return res.status(500).json({ message: "Server error!!" })
     }
 })
+
+
+/* router.get('/checkToken', verifyToken, (req, res) => {
+  try {
+    return res.status(200).json({
+      message: 'Token is valid',
+      userId: req.userId
+    });
+  } catch (err) {
+    console.error('Error in /checkToken:', err);
+    return res.status(500).json({ message: 'Server error validating token' });
+  }
+});
+ */
 
 export default router;
 

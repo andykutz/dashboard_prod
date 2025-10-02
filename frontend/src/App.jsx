@@ -1,22 +1,26 @@
-import {BrowserRouter, Routes, Route} from 'react-router-dom'
+import { BrowserRouter, Routes, Route } from 'react-router-dom'
+import DashboardLayout from './pages/layouts/DashboardLayout'
 import Home from './pages/Home'
-import Register from './pages/Register'
+import Profile from './pages/home/Profile'
 import Login from './pages/Login'
-import Dashboard from './pages/Dashboard'
+import Register from './pages/Register'
+import Logout from './pages/Logout'
 
 function App() {
-
-
   return (
     <BrowserRouter>
       <Routes>
-        <Route path='/' element={<Home />}></Route>
-        <Route path='/register' element={<Register />}></Route>
-        <Route path='/login' element={<Login />}></Route>
-        <Route path='/dashboard' element={<Dashboard/>}></Route>
+        <Route path="/" element={<DashboardLayout />}>
+          <Route index element={<Home />} />       {/* / */}
+              <Route path="profile" element={<Profile />} />  {/* /profile */}
+          </Route>
+          
+        <Route path="/login" element={<Login />} />
+        <Route path="/register" element={<Register />} />
+        <Route path="/logout" element={<Logout />} />
       </Routes>
     </BrowserRouter>
   )
 }
 
-export default App 
+export default App
